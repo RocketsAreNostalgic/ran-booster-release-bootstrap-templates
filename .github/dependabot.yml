@@ -1,0 +1,19 @@
+# RAN package updates. The master copy and the rules are in
+# https://github.com/RocketsAreNostalgic/.github/blob/main/docs/quality/PACKAGE_UPDATES.md
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build(deps)
+    ignore:
+      # The shared workflow pins are updated separately.
+      - dependency-name: 'RocketsAreNostalgic/*'
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ['*']
